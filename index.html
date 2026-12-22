@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIVAAJ — House of Fashion | 3D Festive Edit</title>
+<meta name="description" content="RIVAAJ premium bridal, festive, luxury pret aur menswear. Scroll karke 3D mein collection dekhen, WhatsApp par order karein.">
+<link rel="stylesheet" href="assets/fonts-local.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#c9a24b;--gold2:#e8c97a;--ink:#160a0e;--ivory:#f6efe3}
+html{scroll-behavior:auto}
+body{font-family:Jost,system-ui,sans-serif;background:#160a0e;color:var(--ivory);overflow-x:hidden}
+#stage{position:fixed;inset:0;z-index:0}
+#stage canvas{display:block}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 40%,rgba(10,4,7,.55) 100%)}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,54px);mix-blend-mode:normal}
+.logo{font-family:"Playfair Display",serif;font-size:30px;font-weight:900;letter-spacing:.14em;color:#fff}
+.logo span{color:var(--gold)}
+.logo small{display:block;font-family:Jost;font-size:9px;letter-spacing:.42em;color:var(--gold2);font-weight:600}
+nav{display:flex;gap:28px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+nav a{color:#f3e9d6;text-decoration:none}
+.hcta{background:var(--gold);color:#1c0f14!important;padding:11px 20px;border-radius:999px;font-weight:700}
+@media(max-width:760px){nav a:not(.hcta){display:none}.logo{font-size:24px}}
+#journey{position:relative;z-index:5;height:560vh}
+.beat{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:0 clamp(20px,6vw,90px);pointer-events:none}
+.beat .panel{max-width:520px;opacity:0;transform:translateY(40px)}
+.eyebrow{color:var(--gold2);letter-spacing:.38em;font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:16px}
+h1,h2{font-family:"Playfair Display",serif;font-weight:900;line-height:.98;color:#fff}
+h1{font-size:clamp(52px,8.5vw,118px)}
+h2{font-size:clamp(42px,6vw,80px)}
+h1 em,h2 em{color:var(--gold);font-style:italic}
+.sub{margin:20px 0 28px;font-size:clamp(15px,1.6vw,19px);line-height:1.65;color:#eadfc9;max-width:460px}
+.btns{display:flex;gap:14px;flex-wrap:wrap;pointer-events:auto}
+.btn{display:inline-block;padding:16px 30px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1c0f14}
+.btn.ghost{border:1px solid rgba(232,201,122,.6);color:#fff;background:rgba(20,8,12,.35);backdrop-filter:blur(6px)}
+.price{font-family:"Playfair Display",serif;font-size:30px;color:var(--gold2);margin-bottom:22px}
+.price s{font-size:18px;color:#b9a888;margin-left:10px}
+.scrollhint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.4em;color:var(--gold2);text-transform:uppercase;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
+.progress{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:12px}
+.progress i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);display:block;transition:.3s}
+.progress i.on{background:var(--gold);transform:scale(1.5)}
+main{position:relative;z-index:6;background:linear-gradient(#1d0c12,#12070b)}
+section{padding:clamp(70px,10vw,130px) clamp(20px,6vw,90px)}
+.kicker{color:var(--gold);letter-spacing:.38em;font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:44px}
+.card{background:#221016;border:1px solid rgba(201,162,75,.22);border-radius:22px;overflow:hidden;transition:transform .4s}
+.card:hover{transform:translateY(-8px)}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.card .body{padding:20px}
+.card h3{font-family:"Playfair Display",serif;font-size:22px;color:#fff}
+.card p{color:#cdbd9d;font-size:14px;margin:8px 0 14px;line-height:1.55}
+.card .row{display:flex;justify-content:space-between;align-items:center}
+.card .pr{color:var(--gold2);font-weight:700;font-size:18px}
+.wa{background:#1faa55;color:#fff;text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:700;font-size:13px}
+.collections{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:44px}
+.col{position:relative;border-radius:22px;overflow:hidden;min-height:340px;display:flex;align-items:flex-end}
+.col img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.col div{position:relative;padding:24px;background:linear-gradient(transparent,rgba(10,4,7,.9));width:100%}
+.col h3{font-family:"Playfair Display",serif;font-size:28px;color:#fff}
+.col p{color:var(--gold2);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.look{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
+.look img{width:100%;border-radius:26px}
+@media(max-width:820px){.look{grid-template-columns:1fr}.beat{align-items:flex-end;padding-bottom:96px}.beat .panel{max-width:100%}}
+footer{padding:60px clamp(20px,6vw,90px);border-top:1px solid rgba(201,162,75,.25);display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;color:#cdbd9d}
+.floatwa{position:fixed;right:20px;bottom:20px;z-index:30;background:#1faa55;color:#fff;padding:15px 22px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.reveal{opacity:0;transform:translateY(46px)}
+</style></head><body>
+<div id="stage" aria-hidden="true"></div><div class="vignette"></div>
+<header><div class="logo">RIVAAJ<span>.</span><small>HOUSE OF FASHION</small></div>
+<nav><a href="#collections">Collections</a><a href="#shop">Shop</a><a href="#lookbook">Lookbook</a>
+<a class="hcta" href="https://wa.me/923426313348?text=Assalamualaikum%2C%20mujhe%20RIVAAJ%20collection%20ki%20maloomat%20chahiye">WhatsApp Order</a></nav></header>
+<div class="progress"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+
+<div id="journey">
+ <div class="beat" data-beat="0"><div class="panel">
+  <div class="eyebrow">New Festive Edit 2026</div>
+  <h1>Pehnaawa<br>jo <em>kahani</em><br>sunaye</h1>
+  <p class="sub">Scroll karein aur collection ko asal 3D mein apne gird ghoomta dekhen. Bridal, festive, luxury pret aur menswear, har piece haath ki karigari ke saath.</p>
+  <div class="btns"><a class="btn gold" href="#shop">Collection Dekhen</a><a class="btn ghost" href="https://wa.me/923426313348">WhatsApp Par Order</a></div>
+ </div><div class="scrollhint">Scroll</div></div>
+
+ <div class="beat" data-beat="1"><div class="panel">
+  <div class="eyebrow">01 — Bridal Couture</div><h2>Maroon<br><em>Shahi</em> Lehenga</h2>
+  <p class="sub">Gehra maroon, sunehri zardozi aur haath ka kaam. Aap ke sab se bare din ke liye shahi andaaz.</p>
+  <div class="price">Rs 64,999 <s>Rs 84,999</s></div>
+  <div class="btns"><a class="btn gold" href="https://wa.me/923426313348?text=Mujhe%20Maroon%20Shahi%20Lehenga%20(Rs%2064%2C999)%20order%20karna%20hai">Ye Order Karein</a></div>
+ </div></div>
+
+ <div class="beat" data-beat="2"><div class="panel">
+  <div class="eyebrow">02 — Festive Edit</div><h2>Emerald<br><em>Zeenat</em></h2>
+  <p class="sub">Sabz resham par sunehri bel booti, behta dupatta. Mehndi, mayun aur eid ki raunaq.</p>
+  <div class="price">Rs 18,499 <s>Rs 24,999</s></div>
+  <div class="btns"><a class="btn gold" href="https://wa.me/923426313348?text=Mujhe%20Emerald%20Zeenat%20(Rs%2018%2C499)%20order%20karna%20hai">Ye Order Karein</a></div>
+ </div></div>
+
+ <div class="beat" data-beat="3"><div class="panel">
+  <div class="eyebrow">03 — Luxury Pret</div><h2>Ivory<br><em>Noor</em></h2>
+  <p class="sub">Halki ivory par moti aur resham ka nafees kaam. Din ki dawat ho ya shaam ki mehfil.</p>
+  <div class="price">Rs 14,999 <s>Rs 19,999</s></div>
+  <div class="btns"><a class="btn gold" href="https://wa.me/923426313348?text=Mujhe%20Ivory%20Noor%20(Rs%2014%2C999)%20order%20karna%20hai">Ye Order Karein</a></div>
+ </div></div>
+
+ <div class="beat" data-beat="4"><div class="panel">
+  <div class="eyebrow">04 — Menswear</div><h2>Black<br><em>Sherwani</em></h2>
+  <p class="sub">Kali sherwani, sunehray button, shahi cut. Dulha aur baraati, dono ke liye behtareen.</p>
+  <div class="price">Rs 22,999 <s>Rs 29,999</s></div>
+  <div class="btns"><a class="btn gold" href="https://wa.me/923426313348?text=Mujhe%20Black%20Sherwani%20(Rs%2022%2C999)%20order%20karni%20hai">Ye Order Karein</a>
+  <a class="btn ghost" href="#shop">Poori Collection</a></div>
+ </div></div>
+</div>
+
+<main>
+<section id="collections"><div class="kicker reveal">Collections</div>
+<h2 class="reveal">Har mauqe ke liye<br><em>khaas</em> andaaz</h2>
+<div class="collections">
+ <div class="col reveal"><img src="assets/cut-maroon.webp" alt="Bridal Couture"><div><p>01</p><h3>Bridal Couture</h3></div></div>
+ <div class="col reveal"><img src="assets/cut-emerald.webp" alt="Festive Edit"><div><p>02</p><h3>Festive Edit</h3></div></div>
+ <div class="col reveal"><img src="assets/cut-ivory.webp" alt="Luxury Pret"><div><p>03</p><h3>Luxury Pret</h3></div></div>
+ <div class="col reveal"><img src="assets/cut-sherwani.webp" alt="Menswear"><div><p>04</p><h3>Menswear</h3></div></div>
+</div></section>
+
+<section id="shop"><div class="kicker reveal">Shop The Edit</div>
+<h2 class="reveal">Aaj ke <em>best sellers</em></h2>
+<div class="grid" id="products"></div></section>
+
+<section id="lookbook"><div class="look">
+<img class="reveal" src="assets/lookbook.webp" alt="RIVAAJ lookbook">
+<div><div class="kicker reveal">Lookbook</div>
+<h2 class="reveal">Riwayat ka rang,<br><em>aaj</em> ka andaaz</h2>
+<p class="sub reveal">Har design purani karigari se shuru hota hai aur aaj ke pehnaaway par khatam. Size, rang ya stitching mein tabdeeli chahiye to WhatsApp par bata dein, hum bana dein ge.</p>
+<div class="btns reveal"><a class="btn gold" href="https://wa.me/923426313348?text=Mujhe%20custom%20order%20ki%20maloomat%20chahiye">Custom Order Karein</a></div>
+</div></div></section>
+
+<footer><div class="logo">RIVAAJ<span>.</span><small>HOUSE OF FASHION</small></div>
+<div>Cash on Delivery poore Pakistan mein<br>WhatsApp: +92 342 6313348</div>
+<div>Demo website, asal business ke naam<br>aur data ke saath badla jayega.</div></footer>
+</main>
+<a class="floatwa" href="https://wa.me/923426313348">WhatsApp Order</a>
+
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script src="lib/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+gsap.registerPlugin(ScrollTrigger);
+const lenis = new Lenis({duration:1.25, smoothWheel:true});
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add(t=>lenis.raf(t*1000));
+gsap.ticker.lagSmoothing(0);
+
+const products=[
+ ['Maroon Shahi Lehenga','Bridal couture, zardozi kaam','assets/p-maroon.webp',64999],
+ ['Emerald Zeenat','Festive formal, resham dupatta','assets/p-emerald.webp',18499],
+ ['Ivory Noor','Luxury pret, moti kaam','assets/p-ivory.webp',14999],
+ ['Black Sherwani','Menswear, sunehray button','assets/p-kurta-black.webp',22999],
+ ['Mustard Mehndi','Mehndi mayun special','assets/p-mustard.webp',9999],
+ ['Pink Gulbahar','Festive pret, halka kaam','assets/p-pink.webp',12499],
+ ['Shahi Shawl','Haath ki bani shawl','assets/p-shawl.webp',7999],
+ ['Royal Waistcoat','Kurta ke saath behtareen','assets/p-waistcoat.webp',5999]];
+document.getElementById('products').innerHTML=products.map(p=>`
+ <article class="card reveal"><img loading="lazy" src="${p[2]}" alt="${p[0]}">
+ <div class="body"><h3>${p[0]}</h3><p>${p[1]}</p>
+ <div class="row"><span class="pr">Rs ${p[3].toLocaleString()}</span>
+ <a class="wa" href="https://wa.me/923426313348?text=${encodeURIComponent('Mujhe '+p[0]+' (Rs '+p[3].toLocaleString()+') order karna hai')}">Order Karein</a></div></div></article>`).join('');
+
+/* ---------- Asal Three.js 3D scene ---------- */
+const stage=document.getElementById('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth<760?1.5:2));
+renderer.setSize(innerWidth,innerHeight);
+stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0x160a0e,9,20);
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,60);
+
+scene.add(new THREE.AmbientLight(0xffe6c0,.85));
+const key=new THREE.DirectionalLight(0xfff1d6,2.2); key.position.set(4,6,6); scene.add(key);
+const rim=new THREE.PointLight(0xc9a24b,60,30); rim.position.set(-5,3,-4); scene.add(rim);
+const glow=new THREE.PointLight(0x8a1f3d,50,26); glow.position.set(5,1,-5); scene.add(glow);
+
+/* Stage floor + golden rings */
+const floor=new THREE.Mesh(new THREE.CircleGeometry(7.5,64),
+ new THREE.MeshStandardMaterial({color:0x241016,roughness:.35,metalness:.55}));
+floor.rotation.x=-Math.PI/2; floor.position.y=-2.05; scene.add(floor);
+const rings=[];
+for(let i=0;i<3;i++){
+ const r=new THREE.Mesh(new THREE.TorusGeometry(2.6+i*.85,.016,10,140),
+  new THREE.MeshStandardMaterial({color:0xc9a24b,emissive:0x6b4d12,roughness:.3,metalness:.9}));
+ r.rotation.x=Math.PI/2; r.position.y=-2.02+i*.012; scene.add(r); rings.push(r);
+}
+/* Back arches, mehrab style */
+const archMat=new THREE.MeshStandardMaterial({color:0xc9a24b,emissive:0x543d0e,roughness:.35,metalness:.85});
+for(let i=-2;i<=2;i++){
+ const a=new THREE.Mesh(new THREE.TorusGeometry(2.5,.035,10,80,Math.PI),archMat);
+ a.position.set(i*3.4,-2.05,-6.2-Math.abs(i)*.8); scene.add(a);
+ const post=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,2.6,10),archMat);
+ post.position.set(i*3.4-2.5,-.75,-6.2-Math.abs(i)*.8); scene.add(post);
+ const post2=post.clone(); post2.position.x=i*3.4+2.5; scene.add(post2);
+}
+/* Golden particles */
+const pGeo=new THREE.BufferGeometry(), N=900, pos=new Float32Array(N*3);
+for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*18;pos[i*3+1]=Math.random()*7-2;pos[i*3+2]=(Math.random()-.5)*12;}
+pGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const particles=new THREE.Points(pGeo,new THREE.PointsMaterial({color:0xe8c97a,size:.07,transparent:true,opacity:.8,depthWrite:false,map:(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})()}));
+scene.add(particles);
+
+/* Garments: bent plane par transparent cutout, asal 3D depth ke saath */
+const texLoader=new THREE.TextureLoader();
+const garmentFiles=['cut-maroon.webp','cut-emerald.webp','cut-ivory.webp','cut-sherwani.webp'];
+const garments=[];
+garmentFiles.forEach((f,i)=>{
+ const tex=texLoader.load('assets/'+f); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=8;
+ const geo=new THREE.PlaneGeometry(1.85,3.3,24,1);
+ const p=geo.attributes.position;
+ for(let v=0;v<p.count;v++){const x=p.getX(v); p.setZ(v,-Math.pow(Math.abs(x)/.925,2)*.34);}
+ geo.computeVertexNormals();
+ const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:tex,transparent:true,side:THREE.DoubleSide,roughness:.75,metalness:.05,alphaTest:.04}));
+ const ang=(i-1.5)*.62;
+ mesh.position.set(Math.sin(ang)*4.4,0,Math.cos(ang)*4.4-4.4);
+ mesh.rotation.y=ang*.85;
+ scene.add(mesh); garments.push(mesh);
+ /* pedestal */
+ const ped=new THREE.Mesh(new THREE.CylinderGeometry(.95,1.1,.16,48),
+  new THREE.MeshStandardMaterial({color:0x2c141d,roughness:.3,metalness:.6}));
+ ped.position.set(mesh.position.x,-1.98,mesh.position.z); scene.add(ped);
+});
+
+/* Scroll state: GSAP isay animate karta hai, Three har frame parhta hai */
+const state={angle:-.93,dist:innerWidth<760?11.5:9.8,y:.55,lookY:.1,spin:0,fade:1};
+const beats=[...document.querySelectorAll('.beat')];
+gsap.set(beats[0].querySelector('.panel'),{opacity:1,y:0});
+const dots=[...document.querySelectorAll('.progress i')];
+const tl=gsap.timeline({scrollTrigger:{trigger:'#journey',start:'top top',end:'bottom bottom',scrub:1,
+ onUpdate:self=>{const idx=Math.min(4,Math.round(self.progress*4));
+  dots.forEach((d,i)=>d.classList.toggle('on',i===idx));}}});
+const angles=[-.93,-.31,.31,.93,1.35];
+beats.forEach((b,i)=>{
+ const panel=b.querySelector('.panel');
+ tl.to(state,{angle:angles[i],dist:(innerWidth<760?11.5:9.8)-(i===0?0:.7),y:.55-i*.06,duration:1,ease:'power1.inOut'},i)
+   .to(panel,{opacity:1,y:0,duration:.45,ease:'power2.out'},i+.08)
+   .to(panel,{opacity:0,y:-46,duration:.35,ease:'power2.in'},i+.82);
+});
+/* Journey ke baad canvas halka ho jaye */
+gsap.to(state,{fade:.12,scrollTrigger:{trigger:'main',start:'top 85%',end:'top 30%',scrub:true}});
+
+const clock=new THREE.Clock();
+gsap.ticker.add(()=>{
+ const t=clock.getElapsedTime();
+ const a=state.angle+Math.sin(t*.25)*.035;
+ camera.position.set(Math.sin(a)*state.dist,state.y+Math.sin(t*.4)*.08,Math.cos(a)*state.dist-1.2);
+ camera.lookAt(Math.sin(state.angle)*1.4-1.15,state.lookY,Math.cos(state.angle)*1.4-2.6);
+ garments.forEach((g,i)=>{
+   g.position.y=Math.sin(t*1.1+i*1.7)*.07;
+   g.rotation.y=(i-1.5)*.53+Math.sin(t*.5+i)*.06;
+ });
+ rings.forEach((r,i)=>{r.rotation.z=t*(.05+i*.03)*(i%2?-1:1);});
+ particles.rotation.y=t*.02;
+ particles.position.y=Math.sin(t*.3)*.15;
+ stage.style.opacity=state.fade;
+ renderer.render(scene,camera);
+});
+addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
+/* Sections reveal */
+gsap.utils.toArray('.reveal').forEach(el=>{
+ gsap.to(el,{opacity:1,y:0,duration:.9,ease:'power3.out',
+  scrollTrigger:{trigger:el,start:'top 88%'}});
+});
+</script></body></html>
